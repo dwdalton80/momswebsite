@@ -3,21 +3,103 @@
 	"version": 3,
 	"settings": {
 		"appearanceTools": true,
-		"layout": { "contentSize": "720px", "wideSize": "1120px" },
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1180px"
+		},
 		"color": {
 			"defaultPalette": false,
 			"palette": [
-				{ "slug": "bg", "name": "Background", "color": "#F7F8FC" },
-				{ "slug": "surface", "name": "Surface", "color": "#FFFFFF" },
-				{ "slug": "ink", "name": "Ink", "color": "#25213A" },
-				{ "slug": "muted", "name": "Muted", "color": "#5E5A74" },
-				{ "slug": "line", "name": "Line", "color": "#DDE0EC" },
-				{ "slug": "mom", "name": "Moms teal", "color": "#2C7A72" },
-				{ "slug": "mom-soft", "name": "Moms teal, soft", "color": "#DDF0EC" },
-				{ "slug": "kid", "name": "Kids pink", "color": "#E8607E" },
-				{ "slug": "kid-soft", "name": "Kids pink, soft", "color": "#FDE6EC" },
-				{ "slug": "sun", "name": "Sun", "color": "#F5B83D" },
-				{ "slug": "sun-soft", "name": "Sun, soft", "color": "#FEF2D6" }
+				{
+					"slug": "bg",
+					"name": "Cream",
+					"color": "#F7EFE7"
+				},
+				{
+					"slug": "surface",
+					"name": "Paper",
+					"color": "#FFFBF7"
+				},
+				{
+					"slug": "ink",
+					"name": "Ink",
+					"color": "#2A2320"
+				},
+				{
+					"slug": "muted",
+					"name": "Muted",
+					"color": "#6E625C"
+				},
+				{
+					"slug": "line",
+					"name": "Line",
+					"color": "#E8DCD2"
+				},
+				{
+					"slug": "mom",
+					"name": "Coral",
+					"color": "#E9604B"
+				},
+				{
+					"slug": "mom-soft",
+					"name": "Blush",
+					"color": "#F6E0D7"
+				},
+				{
+					"slug": "plum",
+					"name": "Plum",
+					"color": "#8E3A4E"
+				},
+				{
+					"slug": "sage",
+					"name": "Sage",
+					"color": "#E3E7D7"
+				},
+				{
+					"slug": "lilac",
+					"name": "Lilac",
+					"color": "#ECDFE8"
+				},
+				{
+					"slug": "cocoa",
+					"name": "Cocoa",
+					"color": "#8A5E53"
+				},
+				{
+					"slug": "kid",
+					"name": "Kids coral",
+					"color": "#EF6C58"
+				},
+				{
+					"slug": "kid-soft",
+					"name": "Peach",
+					"color": "#FBE3D6"
+				},
+				{
+					"slug": "sky",
+					"name": "Sky",
+					"color": "#A9DAEA"
+				},
+				{
+					"slug": "navy",
+					"name": "Navy",
+					"color": "#2B2756"
+				},
+				{
+					"slug": "grape",
+					"name": "Grape",
+					"color": "#4B3F7A"
+				},
+				{
+					"slug": "sun",
+					"name": "Sunflower",
+					"color": "#FFD25E"
+				},
+				{
+					"slug": "sun-soft",
+					"name": "Butter",
+					"color": "#FFF1C2"
+				}
 			]
 		},
 		"typography": {
@@ -25,40 +107,119 @@
 			"fontFamilies": [
 				{
 					"slug": "display",
-					"name": "Fredoka",
-					"fontFamily": "Fredoka, Nunito, ui-rounded, 'Segoe UI', system-ui, sans-serif",
+					"name": "Instrument Serif",
+					"fontFamily": "'Instrument Serif', 'Iowan Old Style', Georgia, serif",
 					"fontFace": [
-						{ "fontFamily": "Fredoka", "fontStyle": "normal", "fontWeight": "300 700", "fontDisplay": "swap", "src": [ "file:./assets/fonts/fredoka.woff2" ] }
+						{
+							"fontFamily": "Instrument Serif",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/instrument-serif.woff2"
+							]
+						},
+						{
+							"fontFamily": "Instrument Serif",
+							"fontStyle": "italic",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/instrument-serif-italic.woff2"
+							]
+						}
 					]
 				},
 				{
 					"slug": "body",
-					"name": "Nunito",
-					"fontFamily": "Nunito, ui-rounded, 'Segoe UI', system-ui, -apple-system, sans-serif",
+					"name": "Inter",
+					"fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
 					"fontFace": [
-						{ "fontFamily": "Nunito", "fontStyle": "normal", "fontWeight": "200 1000", "fontDisplay": "swap", "src": [ "file:./assets/fonts/nunito.woff2" ] }
+						{
+							"fontFamily": "Inter",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/inter.woff2"
+							]
+						}
 					]
 				}
 			]
 		},
-		"spacing": { "units": [ "px", "rem", "%" ] }
+		"spacing": {
+			"units": [
+				"px",
+				"rem",
+				"%"
+			]
+		}
 	},
 	"styles": {
-		"color": { "background": "var(--wp--preset--color--bg)", "text": "var(--wp--preset--color--ink)" },
-		"typography": { "fontFamily": "var(--wp--preset--font-family--body)", "fontSize": "1.0625rem", "lineHeight": "1.55" },
-		"spacing": { "padding": { "left": "16px", "right": "16px" } },
+		"color": {
+			"background": "var(--wp--preset--color--bg)",
+			"text": "var(--wp--preset--color--ink)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"fontSize": "1rem",
+			"lineHeight": "1.6"
+		},
+		"spacing": {
+			"padding": {
+				"left": "16px",
+				"right": "16px"
+			}
+		},
 		"elements": {
-			"heading": { "typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "600", "lineHeight": "1.2" } },
-			"link": { "color": { "text": "var(--wp--preset--color--mom)" } },
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "400",
+					"lineHeight": "1.05",
+					"letterSpacing": "-0.015em"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--plum)"
+				}
+			},
 			"button": {
-				"color": { "background": "var(--wp--preset--color--mom)", "text": "#FFFFFF" },
-				"border": { "radius": "999px" },
-				"typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "600" }
+				"color": {
+					"background": "var(--wp--preset--color--mom)",
+					"text": "#FFFFFF"
+				},
+				"border": {
+					"radius": "999px"
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--body)",
+					"fontWeight": "700",
+					"fontSize": "0.95rem"
+				},
+				"spacing": {
+					"padding": {
+						"top": "14px",
+						"bottom": "14px",
+						"left": "24px",
+						"right": "24px"
+					}
+				}
 			}
 		}
 	},
 	"templateParts": [
-		{ "name": "header", "title": "Header", "area": "header" },
-		{ "name": "footer", "title": "Footer", "area": "footer" }
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		}
 	]
 }

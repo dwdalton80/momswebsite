@@ -14,16 +14,6 @@
 	--display: var(--wp--preset--font-family--display);
 	--body: var(--wp--preset--font-family--body);
 }
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: #17151F; --surface: #211E2C; --surface-2: #2A2738; --ink: #F1EFF8; --muted: #B4AFC8; --line: #3A364B;
-		--mom: #5CC2B5; --mom-soft: #1E3633; --mom-ink: #0F1F1D;
-		--kid: #F4839C; --kid-soft: #3A2230; --sun: #F7C861; --sun-soft: #3A3020;
-		color-scheme: dark;
-	}
-	body { background: var(--bg); color: var(--ink); }
-}
-
 .wt-kids { --accent: var(--kid); }
 
 .ages.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }

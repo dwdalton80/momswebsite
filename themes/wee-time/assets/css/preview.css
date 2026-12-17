@@ -11,17 +11,6 @@
   --body:"Nunito",ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif;
   --r:14px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#17151F; --surface:#211E2C; --surface-2:#2A2738; --ink:#F1EFF8; --muted:#B4AFC8; --line:#3A364B;
-  --mom:#5CC2B5; --mom-soft:#1E3633; --mom-ink:#0F1F1D;
-  --kid:#F4839C; --kid-soft:#3A2230; --sun:#F7C861; --sun-soft:#3A3020;
-  --warn-bg:#3A3020; --warn-ink:#F7DE9A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#17151F; --surface:#211E2C; --surface-2:#2A2738; --ink:#F1EFF8; --muted:#B4AFC8; --line:#3A364B;
-  --mom:#5CC2B5; --mom-soft:#1E3633; --mom-ink:#0F1F1D;
-  --kid:#F4839C; --kid-soft:#3A2230; --sun:#F7C861; --sun-soft:#3A3020;
-  --warn-bg:#3A3020; --warn-ink:#F7DE9A; color-scheme:dark}
-
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
 h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
@@ -401,8 +390,6 @@ main{padding-block:28px 56px;display:grid;gap:40px}
 .brand-mark{display:none;width:46px;height:46px}
 @media (max-width:440px){.brand-logo{display:none}.brand-mark{display:block}}
 .hero-logo-img{display:block;width:100%;max-width:440px;height:auto;margin-left:-6px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand-logo,:root:not([data-theme="light"]) .hero-logo-img{background:#FCF5E5;border-radius:12px;padding:3px 8px;margin-left:0}}
-:root[data-theme="dark"] .brand-logo,:root[data-theme="dark"] .hero-logo-img{background:#FCF5E5;border-radius:12px;padding:3px 8px;margin-left:0}
 .door img.art{justify-self:end;width:132px;height:auto;border-radius:18px;margin:-6px -4px 0 0;box-shadow:0 4px 14px rgba(114,68,145,.18)}
 .adv{--adv:#724491;background:#FCF5E5;color:#2E2140;border:2px solid var(--adv);border-radius:24px;padding:18px 18px 22px;display:grid;gap:16px}
 .adv .adv-title{margin:0;font-size:0;line-height:0}
@@ -420,9 +407,6 @@ main{padding-block:28px 56px;display:grid;gap:40px}
 .originals.abtuvi .eyebrow{color:#724491}
 .screen .slot img{width:64px;height:64px}
 .orig.lead .screen .slot img{width:96px;height:96px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .originals.abtuvi{border-color:#B48AD6;background:linear-gradient(180deg,#2C2238,var(--surface) 70%)}:root:not([data-theme="light"]) .originals.abtuvi .eyebrow{color:#C9A6E6}}
-:root[data-theme="dark"] .originals.abtuvi{border-color:#B48AD6;background:linear-gradient(180deg,#2C2238,var(--surface) 70%)}
-:root[data-theme="dark"] .originals.abtuvi .eyebrow{color:#C9A6E6}
 .originals{border:2px solid var(--kid);background:linear-gradient(180deg,var(--kid-soft),var(--surface) 70%);border-radius:22px;padding:22px;display:grid;gap:16px}
 .orig-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 @media(min-width:760px){.orig-grid{grid-template-columns:2fr 1fr;grid-auto-rows:auto}.orig.lead{grid-row:span 2}.orig.lead .play{width:72px;height:72px}}
