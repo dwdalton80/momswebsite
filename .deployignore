@@ -1,0 +1,7 @@
+# WordPress.com GitHub Deployments copy this repo into /wp-content on the site.
+# Only themes/ and plugins/ belong there; leave the rest out.
+.github/
+.gitignore
+.deployignore
+README.md
+tests/

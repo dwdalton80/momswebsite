@@ -48,7 +48,16 @@ wp weetime attach <post> <file>     # put a PDF or MP4 into the protected folder
 wp weetime remind [--now=<ts>]      # run the trial reminder check once
 ```
 
-## Deploying from GitHub
+## Deploying with WordPress.com (wtmts.com)
+
+The site runs on WordPress.com, which deploys straight from this repo with its own GitHub app (Hosting Dashboard > the site > Deployments). Set the destination folder to `/wp-content`: the repo's `themes/` and `plugins/` folders land in place, and `.deployignore` keeps the tests, README and workflows off the server.
+
+- The staging site deploys `main` automatically on every push.
+- Production gets code only by hand, from WordPress.com (sync staging to production, or a manual deployment run).
+
+The SSH workflow below is for any other host and does nothing until its secrets are set.
+
+## Deploying from GitHub (other hosts, over SSH)
 
 `.github/workflows/deploy.yml` checks the PHP, then copies the theme and plugin to the server over SSH with rsync.
 
