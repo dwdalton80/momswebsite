@@ -18,7 +18,7 @@ Memberships and payments run on **Paid Memberships Pro** with its Stripe gateway
 
 1. Install WordPress and **Paid Memberships Pro**. Connect its Stripe gateway (PMPro > Settings > Payment Gateway).
 2. Deploy this repo (see below), then activate the theme and the `Wee Time Core` plugin.
-3. Run `wp weetime seed --levels` once. It makes the age groups, the Home, Moms and Kids Corner pages, the gear lists, the Abtuvi episodes, the printable slots and the two plans (Monthly $4.99, Yearly $47).
+3. Activating the plugin for the first time sets everything up (run it after PMPro is active so the plans are added too). Or press **Set up pages and content** on Settings > Wee Time, or run `wp weetime seed --levels`. It makes the age groups, the Home, Moms and Kids Corner pages, the gear lists, the Abtuvi episodes, the printable slots and the two plans (Monthly $4.99, Yearly $47).
 4. **3-day free trial, card up front.** PMPro's own trial fields bill a reduced amount for a number of payments, not a number of days. For a 3-day trial use PMPro's *Subscription Delays* add-on and set a 3-day delay on both levels. Check which PMPro plan includes that add-on before buying anything.
 5. Settings > Wee Time: confirm the member plans, trial days (3) and the Kids Corner page.
 6. Settings > Permalinks: press Save once.

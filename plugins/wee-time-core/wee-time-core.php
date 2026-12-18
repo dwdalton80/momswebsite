@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Wee Time, Me Time Core
  * Description: Content types, Kids Corner membership rules, protected printables, Amazon links and the trial reminder for Wee Time, Me Time. Works with Paid Memberships Pro.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Text Domain: wee-time
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WT_VERSION', '0.1.0' );
+define( 'WT_VERSION', '0.2.0' );
 define( 'WT_FILE', __FILE__ );
 define( 'WT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WT_URL', plugin_dir_url( __FILE__ ) );
@@ -28,6 +28,7 @@ require_once WT_DIR . 'includes/amazon.php';
 require_once WT_DIR . 'includes/kids-privacy.php';
 require_once WT_DIR . 'includes/trial-reminder.php';
 require_once WT_DIR . 'includes/shortcodes.php';
+require_once WT_DIR . 'includes/seed.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once WT_DIR . 'includes/cli.php';
@@ -43,6 +44,10 @@ function wt_activate() {
 	flush_rewrite_rules();
 	if ( ! wp_next_scheduled( 'wt_trial_reminder_check' ) ) {
 		wp_schedule_event( time() + 300, 'hourly', 'wt_trial_reminder_check' );
+	}
+	// First activation on a fresh site: set up the pages and content slots (and the plans, if PMPro is active).
+	if ( ! get_option( 'wt_seeded' ) ) {
+		wt_seed( true );
 	}
 }
 

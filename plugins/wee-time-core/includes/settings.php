@@ -86,6 +86,26 @@ function wt_render_settings() {
 			</table>
 			<?php submit_button(); ?>
 		</form>
+		<h2>Set up the site</h2>
+		<p>Adds the age groups, the Home, For Moms and Kids Corner pages, the gear lists, the Abtuvi episodes, the printable slots and the two plans. Anything that already exists is left alone.</p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="wt_seed">
+			<?php wp_nonce_field( 'wt_seed' ); ?>
+			<?php submit_button( 'Set up pages and content', 'secondary', 'submit', false ); ?>
+		</form>
+		<?php if ( isset( $_GET['wt_seeded'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification -- display only. ?>
+			<div class="notice notice-success inline"><p>Set up done.</p></div>
+		<?php endif; ?>
 	</div>
 	<?php
 }
+
+add_action( 'admin_post_wt_seed', function () {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'wee-time' ) );
+	}
+	check_admin_referer( 'wt_seed' );
+	wt_seed( true );
+	wp_safe_redirect( add_query_arg( 'wt_seeded', 1, admin_url( 'options-general.php?page=wee-time' ) ) );
+	exit;
+} );
