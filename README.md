@@ -23,6 +23,7 @@ Memberships and payments run on **Paid Memberships Pro** with its Stripe gateway
 5. Settings > Wee Time: confirm the member plans, trial days (3) and the Kids Corner page.
 6. Settings > Permalinks: press Save once.
 7. Upload member files on each printable, pack or episode (the file box on the edit screen), or with `wp weetime attach <post-id> <file>`.
+   Without WP-CLI or the edit screen (WordPress.com over its API): upload the file to the media library, then set the item's `_wt_video` (MP4) or `_wt_file` (PDF) to `media:<attachment id>`. The plugin moves it into the protected folder and deletes the public media copy.
 
 ### Protecting the member files folder
 

@@ -210,3 +210,44 @@ function wt_store_protected_file( $file, $allowed ) {
 	remove_filter( 'upload_dir', $dir_filter );
 	return empty( $result['file'] ) ? '' : wp_basename( $result['file'] );
 }
+
+/* ---------- Attach a file without WP-CLI or the edit screen ---------- */
+
+/**
+ * Hosts without WP-CLI (WordPress.com without SSH) can still attach a member file:
+ * upload it to the media library, then set the item's _wt_video or _wt_file meta to
+ * "media:<attachment id>" (in the editor or over the REST API). The file is moved
+ * into the protected folder, the meta becomes its stored name, and the public media
+ * library copy is deleted so the file is only reachable through /wt-file/.
+ */
+function wt_adopt_media_meta( $meta_id, $post_id, $key, $value ) {
+	if ( ! in_array( $key, array( '_wt_video', '_wt_file' ), true ) || ! is_string( $value ) || ! preg_match( '/^media:(\d+)$/', $value, $m ) ) {
+		return;
+	}
+	$att  = get_post( (int) $m[1] );
+	$post = get_post( $post_id );
+	if ( ! $att || 'attachment' !== $att->post_type || ! $post || ! in_array( $post->post_type, wt_kids_post_types(), true ) || ! current_user_can( 'edit_post', $post_id ) ) {
+		delete_post_meta( $post_id, $key );
+		return;
+	}
+	$src  = get_attached_file( $att->ID );
+	$want = '_wt_video' === $key ? 'mp4' : 'pdf';
+	if ( ! $src || ! is_file( $src ) || strtolower( pathinfo( $src, PATHINFO_EXTENSION ) ) !== $want ) {
+		delete_post_meta( $post_id, $key );
+		return;
+	}
+	wt_protect_upload_dir();
+	$name = wp_unique_filename( wt_protected_dir(), sanitize_file_name( wp_basename( $src ) ) );
+	if ( ! copy( $src, wt_protected_dir() . '/' . $name ) ) {
+		delete_post_meta( $post_id, $key );
+		return;
+	}
+	remove_action( 'updated_post_meta', 'wt_adopt_media_meta', 10 );
+	remove_action( 'added_post_meta', 'wt_adopt_media_meta', 10 );
+	update_post_meta( $post_id, $key, $name );
+	add_action( 'updated_post_meta', 'wt_adopt_media_meta', 10, 4 );
+	add_action( 'added_post_meta', 'wt_adopt_media_meta', 10, 4 );
+	wp_delete_attachment( $att->ID, true );
+}
+add_action( 'updated_post_meta', 'wt_adopt_media_meta', 10, 4 );
+add_action( 'added_post_meta', 'wt_adopt_media_meta', 10, 4 );
