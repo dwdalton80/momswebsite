@@ -218,7 +218,8 @@ function wt_store_protected_file( $file, $allowed ) {
  * upload it to the media library, then set the item's _wt_video or _wt_file meta to
  * "media:<attachment id>" (in the editor or over the REST API). The file is moved
  * into the protected folder, the meta becomes its stored name, and the public media
- * library copy is deleted so the file is only reachable through /wt-file/.
+ * library copy is deleted so the file is only reachable through /wt-file/. A video that
+ * WordPress.com put on VideoPress is downloaded from VideoPress first, then deleted there.
  */
 function wt_adopt_media_meta( $meta_id, $post_id, $key, $value ) {
 	if ( ! in_array( $key, array( '_wt_video', '_wt_file' ), true ) || ! is_string( $value ) || ! preg_match( '/^media:(\d+)$/', $value, $m ) ) {
@@ -230,15 +231,39 @@ function wt_adopt_media_meta( $meta_id, $post_id, $key, $value ) {
 		delete_post_meta( $post_id, $key );
 		return;
 	}
-	$src  = get_attached_file( $att->ID );
 	$want = '_wt_video' === $key ? 'mp4' : 'pdf';
-	if ( ! $src || ! is_file( $src ) || strtolower( pathinfo( $src, PATHINFO_EXTENSION ) ) !== $want ) {
+	$src  = get_attached_file( $att->ID );
+	$tmp  = '';
+	if ( ! $src || ! is_file( $src ) ) {
+		// Not stored on this server, as when WordPress.com hands a video to VideoPress:
+		// fetch the original from the attachment's own address instead.
+		$url = wp_get_attachment_url( $att->ID );
+		if ( $url && strtolower( pathinfo( wp_parse_url( $url, PHP_URL_PATH ), PATHINFO_EXTENSION ) ) === $want ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			$got = download_url( $url, 300 );
+			if ( ! is_wp_error( $got ) ) {
+				$tmp = $got;
+				$src = $got;
+			}
+		}
+		$base = $url ? wp_basename( wp_parse_url( $url, PHP_URL_PATH ) ) : '';
+	} else {
+		$base = wp_basename( $src );
+	}
+	if ( ! $src || ! is_file( $src ) || strtolower( pathinfo( $base, PATHINFO_EXTENSION ) ) !== $want ) {
+		if ( $tmp ) {
+			wp_delete_file( $tmp );
+		}
 		delete_post_meta( $post_id, $key );
 		return;
 	}
 	wt_protect_upload_dir();
-	$name = wp_unique_filename( wt_protected_dir(), sanitize_file_name( wp_basename( $src ) ) );
-	if ( ! copy( $src, wt_protected_dir() . '/' . $name ) ) {
+	$name = wp_unique_filename( wt_protected_dir(), sanitize_file_name( $base ) );
+	$ok   = copy( $src, wt_protected_dir() . '/' . $name );
+	if ( $tmp ) {
+		wp_delete_file( $tmp );
+	}
+	if ( ! $ok ) {
 		delete_post_meta( $post_id, $key );
 		return;
 	}
